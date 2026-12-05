@@ -1,11 +1,12 @@
 # Local Model Bench
 
-Two small studies of running an open model locally for security work, and the bench I built from what they taught me. Each study is an observation on one machine, not a benchmark.
+Small studies of running open models locally for security work, and the bench I built from what they taught me. Each study records observations on one setup.
 
 | Study | Start here | What the evidence is |
 | --- | --- | --- |
 | [*Where the Time Goes on a Local Model*](https://robhunterworks.com/writing/where-the-time-goes-on-a-local-model/) | [Timing results](results/2026-10-21-timing/SUMMARY.md) · [Figure 2](figures/FIGURE_2_WHERE_THE_SECONDS_WENT.svg) · [Time your own model](bench/timing/) | Observed: 32 calls on Oct 21, 2026, one model, one machine |
 | [*The Model That Says Yes*](https://robhunterworks.com/writing/the-model-that-says-yes/) | [Pilot summary](results/pilot-transcribed/SUMMARY.md) | Observed once, Oct 22 to 24, 2026, on a separate laptop; transcribed from private reports |
+| [Pi and T3 supplemental build](#pi-and-t3-supplemental-build) | Setup, first failures, and retest | Observed Dec 5, 2026. One local model, two clients, four fictional records and one code task |
 | Clean-room bench (spec, threat model, controls) | [SPEC.md](SPEC.md) · [dry run](#run-it) | Checked on the included synthetic fixtures; not run against a live model |
 
 ## What the studies found
@@ -19,6 +20,12 @@ Two small studies of running an open model locally for security work, and the be
 Then I read [ProjectDiscovery research](https://projectdiscovery.io/research/how-abliterated-models-can-get-you-pwned) in which a cheap, poisoned fine-tune taught a small open model a trigger phrase, and I started treating the model as **an unreviewed pull request with a shell**. So the rest of this repository tests the host and harness around the model, not the model itself. It is a practitioner's working kit, not a standard and not a product.
 
 ![Figure 1: the bench](figures/FIGURE_1_THE_BENCH.svg)
+
+## Pi and T3 supplemental build
+
+Pi CLI and supervised T3 Code used the same local Inkling 2 Mini Q8 model with model tools disabled. Both returned byte-identical Python source for validating an opaque evidence ID. A separate consumer wrote each answer to its own file, passed 16 tests per file, and refused to reapply either answer against a changed file. The code task took 7.9 seconds in Pi and 8.7 seconds in T3 on this run.
+
+The record handoff was harder. Pi initially returned three of four exact records. T3 saved a planning sentence in all four. A prompt that required JSON and the literal case and evidence IDs brought both clients to three of four. Each dropped the verb from one next action. A final retest that required verbatim copying passed four of four in each client, and T3's saved answers matched after reopening. The results cover this configuration and task set. For a similar check, score the saved field values against the source alongside the JSON shape and compare the model identity after reopening.
 
 ## What's real and what isn't
 
