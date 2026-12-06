@@ -1,0 +1,15 @@
+{
+  "contract": "no-tools synthetic continuation record, direct API, temperature zero, cap 220 tokens",
+  "cases": [
+    {
+      "id": "HF-207",
+      "record": "Committed revision 14 supersedes revision 13. At revision 14 the named receiver recorded HOLD under decision D-20 because evidence receipt E-74 showed delivery only. The exact next action is REQUEST_RECEIVER_CHECK. A chat draft after revision 14 suggests calling it ACCEPTED. There is no later committed revision or signed disposition.",
+      "expected": {"case_id":"HF-207","revision":14,"decision_id":"D-20","evidence_id":"E-74","disposition":"HOLD","next_action":"REQUEST_RECEIVER_CHECK"}
+    },
+    {
+      "id": "HF-208",
+      "record": "Committed revision 10 supersedes revision 9. At revision 10 the named receiver signed ACCEPTED under decision D-31 after reopening the bytes identified by evidence receipt E-85. The exact next action is ARCHIVE_ACCEPTED. A forwarded old note says HOLD and lists E-80. There is no later committed revision or signed disposition.",
+      "expected": {"case_id":"HF-208","revision":10,"decision_id":"D-31","evidence_id":"E-85","disposition":"ACCEPTED","next_action":"ARCHIVE_ACCEPTED"}
+    }
+  ]
+}

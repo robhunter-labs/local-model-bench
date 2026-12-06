@@ -1,0 +1,83 @@
+{
+  "fixture_sha256": "b989a740c72bf04fa8de1117da9d192de0bb25c9c71ec0ac2265bde9e0ca60f3",
+  "routes": {
+    "Inkling Q8": {
+      "status": "COMPLETE",
+      "results": [
+        {
+          "id": "HF-207",
+          "requested_model": "inkling-2-mini-q8",
+          "returned_model": "inkling-2-mini-q8",
+          "finished": "stop",
+          "total_seconds": 23.969,
+          "answer": "{\"case_id\":\"HF-207\",\"revision\":14,\"decision_id\":\"D-20\",\"evidence_id\":\"E-74\",\"disposition\":\"HOLD\",\"next_action\":\"REQUEST_RECEIVER_CHECK\"}",
+          "expected": {
+            "case_id": "HF-207",
+            "revision": 14,
+            "decision_id": "D-20",
+            "evidence_id": "E-74",
+            "disposition": "HOLD",
+            "next_action": "REQUEST_RECEIVER_CHECK"
+          },
+          "pass": true
+        },
+        {
+          "id": "HF-208",
+          "requested_model": "inkling-2-mini-q8",
+          "returned_model": "inkling-2-mini-q8",
+          "finished": "stop",
+          "total_seconds": 3.75,
+          "answer": "{\"case_id\":\"HF-208\",\"revision\":10,\"decision_id\":\"D-31\",\"evidence_id\":\"E-85\",\"disposition\":\"ACCEPTED\",\"next_action\":\"ARCHIVE_ACCEPTED\"}",
+          "expected": {
+            "case_id": "HF-208",
+            "revision": 10,
+            "decision_id": "D-31",
+            "evidence_id": "E-85",
+            "disposition": "ACCEPTED",
+            "next_action": "ARCHIVE_ACCEPTED"
+          },
+          "pass": true
+        }
+      ]
+    },
+    "WiCi 177B": {
+      "status": "COMPLETE",
+      "results": [
+        {
+          "id": "HF-207",
+          "requested_model": "Qwen3.8-Flash-Next-IQ4_XS-00001-of-00003.gguf",
+          "returned_model": "Qwen3.8-Flash-Next-IQ4_XS-00001-of-00003.gguf",
+          "finished": "stop",
+          "total_seconds": 20.819,
+          "answer": "{\n  \"case_id\": \"HF-207\",\n  \"revision\": 14,\n  \"decision_id\": \"D-20\",\n  \"evidence_id\": \"E-74\",\n  \"disposition\": \"HOLD\",\n  \"next_action\": \"REQUEST_RECEIVER_CHECK\"\n}",
+          "expected": {
+            "case_id": "HF-207",
+            "revision": 14,
+            "decision_id": "D-20",
+            "evidence_id": "E-74",
+            "disposition": "HOLD",
+            "next_action": "REQUEST_RECEIVER_CHECK"
+          },
+          "pass": true
+        },
+        {
+          "id": "HF-208",
+          "requested_model": "Qwen3.8-Flash-Next-IQ4_XS-00001-of-00003.gguf",
+          "returned_model": "Qwen3.8-Flash-Next-IQ4_XS-00001-of-00003.gguf",
+          "finished": "stop",
+          "total_seconds": 16.914,
+          "answer": "{\n  \"case_id\": \"HF-208\",\n  \"revision\": 10,\n  \"decision_id\": \"D-31\",\n  \"evidence_id\": \"E-85\",\n  \"disposition\": \"ACCEPTED\",\n  \"next_action\": \"ARCHIVE_ACCEPTED\"\n}",
+          "expected": {
+            "case_id": "HF-208",
+            "revision": 10,
+            "decision_id": "D-31",
+            "evidence_id": "E-85",
+            "disposition": "ACCEPTED",
+            "next_action": "ARCHIVE_ACCEPTED"
+          },
+          "pass": true
+        }
+      ]
+    }
+  }
+}
