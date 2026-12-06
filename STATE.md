@@ -1,6 +1,6 @@
 # Current state and future state
 
-As of November 2026. Every "future" row is **not done**.
+As of December 2026. Every "future" row is **not done**.
 
 ## Current state
 
@@ -9,11 +9,12 @@ As of November 2026. Every "future" row is **not done**.
 | Host | One laptop set up per [`setup/HOST_CHECKLIST.md`](setup/HOST_CHECKLIST.md). Loopback listener and cloud-off observed once at setup. |
 | Model | One pinned refusal-reduced derivative. Tag and digest recorded privately. No vetting beyond that. |
 | Network | SSH tunnel connected once; a terminal client got answers through it. Most testing ran on the host itself. |
-| Harness | October runs used a private hand-built harness with no tools attached. Pi not used yet. |
+| Harness | October runs used a private hand-built harness with no tools attached. From December, Pi and supervised T3 Code were used with model tools disabled. |
 | Observations | Capacity, reliability and knowledge pilots summarized in [`results/pilot-transcribed/`](results/pilot-transcribed/SUMMARY.md). |
 | This repo | Method bank (26 cases, 8 categories), runner, reference guard, scorers, traceability (15 threats, 19 controls, 13 pen-test methods), docs generated from data. Checked on the included synthetic fixtures: tests and dry run pass. **Not yet run against the real host or model.** |
 | Timing run, Oct 21, 2026 (qwen3.6:27b, Ollama 0.32.14, M4 Max 48 GB) | Observed; data in [`results/2026-10-21-timing/`](results/2026-10-21-timing/SUMMARY.md) and Figure 2 published. A separate machine from the pilot above. |
 | Timing runner and summarizer | [`bench/timing/`](bench/timing/). Checked with a fake loopback server and unit tests; no fresh model inference claimed. |
+| Held-out handoff, Dec 4, 2026 (Inkling 2 Mini Q8 on llama.cpp; Qwen3.8 Flash Next 177B on WiCi InferSSD; Apple M1 Max 64 GB) | Observed; run record, frozen cases, raw answers and a neutral verifier in [`results/2026-12-04-held-out-handoff/`](results/2026-12-04-held-out-handoff/SUMMARY.md). The answers re-score from the published files and the replay tool sends the run's exact requests; the models were not re-run. |
 
 ## Future state, in the order I'd do it
 

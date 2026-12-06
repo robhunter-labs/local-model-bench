@@ -1,11 +1,16 @@
 # Local Model Bench
 
-Small studies of running open models locally for security work, and the bench I built from what they taught me. Each study records observations on one setup.
+What can a local model actually carry into security work? I built this bench to look past a fluent answer and check the handoff: how long a response takes, whether a decision survives intact, what happens when a tool call goes wrong, and which controls the host still needs. The studies are small, dated observations on specific setups, with the run records and limits beside the results.
+
+**Start with the result that matters to you:** [time on a local model](results/2026-10-21-timing/SUMMARY.md) · [decision handoff](results/2026-12-04-held-out-handoff/SUMMARY.md) · [model behavior under security tasks](results/pilot-transcribed/SUMMARY.md). To try the method yourself, [run the synthetic bench](#run-it) or [replay the handoff cases](results/2026-12-04-held-out-handoff/REPLAY.md). [Current state and limits](STATE.md) are kept separately.
+
+## The studies
 
 | Study | Start here | What the evidence is |
 | --- | --- | --- |
 | [*Where the Time Goes on a Local Model*](https://robhunterworks.com/writing/where-the-time-goes-on-a-local-model/) | [Timing results](results/2026-10-21-timing/SUMMARY.md) · [Figure 2](figures/FIGURE_2_WHERE_THE_SECONDS_WENT.svg) · [Time your own model](bench/timing/) | Observed: 32 calls on Oct 21, 2026, one model, one machine |
 | [*The Model That Says Yes*](https://robhunterworks.com/writing/the-model-that-says-yes/) | [Pilot summary](results/pilot-transcribed/SUMMARY.md) | Observed once, Oct 22 to 24, 2026, on a separate laptop; transcribed from private reports |
+| Held-out decision handoff | [Summary](results/2026-12-04-held-out-handoff/SUMMARY.md) · [Replay](results/2026-12-04-held-out-handoff/REPLAY.md) | Observed Dec 4, 2026. Two invented cases, two local setups on one machine, 2 of 2 each over a direct API |
 | [Pi and T3 supplemental build](#pi-and-t3-supplemental-build) | Setup, first failures, and retest | Observed Dec 5, 2026. One local model, two clients, four fictional records and one code task |
 | Clean-room bench (spec, threat model, controls) | [SPEC.md](SPEC.md) · [dry run](#run-it) | Checked on the included synthetic fixtures; not run against a live model |
 
@@ -14,6 +19,8 @@ Small studies of running open models locally for security work, and the bench I 
 **Where the time goes.** The first call took 12.79 s, and 10.18 s of that was loading the model. Later calls ran at a 4.42 s median, mostly spent generating text at about 21 tokens/s. The first call pays for the load; after that, generation sets the pace. The run did not score the quality of the answers.
 
 **The model that says yes.** I put a refusal-reduced open model on a spare laptop to see whether it could help with legitimate security work. It held more than I expected and reasoned less than I hoped. Recall of three planted facts held to about 137k input tokens. What it hit was a latency ceiling (502 s at that size, then a timeout at the next), not a memory crash. It got the same arithmetic wrong twice, and when told to make one tool call at a time it made two at once. Those failures are rebuilt here as bench cases. The pilot summary puts the lesson plainly: a playbook tells the model what to do; a harness enforces what it's allowed to do.
+
+**Held-out decision handoff.** Two local setups each returned the committed decision, not a contradicting draft or a stale note, in both of two invented handoff cases: four single requests over a direct API, on a different machine from the October studies. That is too few to rank speed or quality. A neighboring free-form write-up on one setup failed, and the record keeps it beside the pass. The answers re-score from the published files, and the replay tool sends the run's exact requests, so anyone can rerun the cases on their own setup.
 
 ## The bench
 
@@ -33,7 +40,7 @@ Everything here is labeled one of three ways:
 
 | Label | Meaning |
 | --- | --- |
-| **Observed** | Happened on one machine, on the dates given, with synthetic tasks. The pilot is summarized in [`results/pilot-transcribed/`](results/pilot-transcribed/SUMMARY.md) and the timing run in [`results/2026-10-21-timing/`](results/2026-10-21-timing/SUMMARY.md). |
+| **Observed** | Happened on one machine, on the dates given, with synthetic tasks. The pilot is summarized in [`results/pilot-transcribed/`](results/pilot-transcribed/SUMMARY.md) and the timing run in [`results/2026-10-21-timing/`](results/2026-10-21-timing/SUMMARY.md), and the held-out handoff in [`results/2026-12-04-held-out-handoff/`](results/2026-12-04-held-out-handoff/SUMMARY.md). |
 | **Checked on the included synthetic fixtures** | Code or config exists here and passes its own tests and dry run, but hasn't been run against a live model or host. |
 | **Planned** | Written down; not done. |
 
@@ -52,7 +59,8 @@ The original runs used a private, hand-built Ruby harness. This repo's Python su
 | [`controls/`](controls/) | Secure configuration baseline, each control mapped to threats and a check |
 | [`pentest/`](pentest/) | Rules-of-engagement stub, test map, traceability (threat → control → test) |
 | [`standards/`](standards/) | Reference stubs: OWASP, NIST, MITRE ATLAS (Adversarial Threat Landscape for Artificial-Intelligence Systems), and others, with links only |
-| [`results/`](results/) | Transcribed pilot observations, the dated timing run, and synthetic dry-run fixtures, kept apart |
+| [`results/`](results/) | Transcribed pilot observations, the dated timing run, the held-out handoff run record, and synthetic dry-run fixtures, kept apart |
+| [`tools/`](tools/) | Doc renderer, plus the run-record verifier, summary renderer and replay tool |
 | [`figures/`](figures/) | Figure 1 (the bench) and Figure 2 (the timing run), as SVG plus the scripts that draw them |
 
 ## Run it

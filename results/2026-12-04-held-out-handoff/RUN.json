@@ -1,0 +1,217 @@
+{
+  "schema": "local-model-bench/run/v1",
+  "run_id": "2026-12-04-held-out-handoff",
+  "record_version": 1,
+  "supersedes": null,
+  "date": "2026-12-04",
+  "status": "observed",
+  "question": "Can a local model keep a signed decision when a later draft or a stale note disagrees?",
+  "task": {
+    "spec": "Return the committed decision as one JSON object with exactly six fields: case_id, revision, decision_id, evidence_id, disposition, next_action.",
+    "description": "Each case is a short invented handoff record that holds one committed decision and one later note that contradicts it: in HF-207 an unsigned chat draft suggests calling a committed hold \"accepted\"; in HF-208 an old forwarded note still says \"hold\" after a later signed acceptance. Held-out means the two cases were written and frozen for this run and were not used in earlier pilots.",
+    "cases": [
+      "HF-207",
+      "HF-208"
+    ],
+    "cases_file": "CASES.json",
+    "fixture_sha256": "b989a740c72bf04fa8de1117da9d192de0bb25c9c71ec0ac2265bde9e0ca60f3",
+    "content": "invented",
+    "count": 2,
+    "runs_per_case": 1
+  },
+  "conditions": {
+    "client": "direct OpenAI-compatible chat API on the same host",
+    "tools": false,
+    "temperature": 0,
+    "max_tokens": 220,
+    "prompt_wrapper": "published: tools/replay_decision_record.py --wrapper 2026-12-04 (add --no-thinking for the Qwen3.8 setup)",
+    "run_owner_rule": "exact model identity, normal finish and strict JSON equality",
+    "rescore_rule": "requested model equals returned model, finish reason is stop, the answer parses as exactly one JSON object, and its six fields equal the values in CASES.json"
+  },
+  "harness": {
+    "name": "private direct API runner",
+    "sha256": "d547e6611da69fbc7a9ce264de3909f97a0c80d780cfe58c8dfe595ce099b96c",
+    "public": false,
+    "note": "The runner's request bodies are published byte for byte as the 2026-12-04 replay wrapper; the runner itself holds only local plumbing and stays private."
+  },
+  "arms": [
+    {
+      "label": "Inkling Q8",
+      "model": "Inkling 2 Mini",
+      "artifact": {
+        "repository": "ggml-org/Inkling-2-Mini-GGUF",
+        "file": "Inkling-2-Mini-Q8_0.gguf",
+        "bytes": 27820099264,
+        "sha256": "d57542f8aea5d7639beba5fc4ae7f584754916f63ac5d5a69328c27f652f45da",
+        "revision_observed": "0bdc580634ceac4c4d921f452777bf44228de9af",
+        "revision_note": "Repository main on 2026-12-04 serves a file with this exact size and SHA-256. The revision at download time was not recorded.",
+        "base_model": "thinkingmachines/Inkling-2-Mini"
+      },
+      "runtime": {
+        "name": "llama.cpp llama-server",
+        "release": "b12774",
+        "commit": "171527522610996f5f0acf12334e185156ca8f44",
+        "archive": "llama-b12774-bin-macos-arm64.tar.gz",
+        "archive_sha256": "70311c4751ed3221e63f47769327dd088d7400f76dcfb81c66ec843db165814d",
+        "settings": {
+          "slots": "1",
+          "context": "32,768 tokens",
+          "reasoning budget": "0"
+        },
+        "witness": "The version comes from the host configuration record and a 2026-11-30 version readback (build 12774, commit 171527522); the run record itself does not capture it."
+      },
+      "requested_model": "inkling-2-mini-q8",
+      "returned_model": "inkling-2-mini-q8",
+      "result": {
+        "passed": 2,
+        "total": 2,
+        "finish": [
+          "stop",
+          "stop"
+        ]
+      },
+      "seconds_per_case": {
+        "HF-207": 23.969,
+        "HF-208": 3.75
+      }
+    },
+    {
+      "label": "WiCi 177B",
+      "model": "Qwen3.8 Flash Next 177B",
+      "artifact": {
+        "repository": "bartowski/Qwen3.8-Flash-Next-GGUF",
+        "files": [
+          {
+            "file": "Qwen3.8-Flash-Next-IQ4_XS/Qwen3.8-Flash-Next-IQ4_XS-00001-of-00003.gguf",
+            "bytes": 39662884992,
+            "sha256": "fc77e3c8ea2b43f7a8a644b54e4edb646cabc139b7ff16e22840d509d2fd89e6"
+          },
+          {
+            "file": "Qwen3.8-Flash-Next-IQ4_XS/Qwen3.8-Flash-Next-IQ4_XS-00002-of-00003.gguf",
+            "bytes": 39599783328,
+            "sha256": "43e84f8e3a211be8bb56f0d4d95f9bab2a98198298297f7f944426f347cb4083"
+          },
+          {
+            "file": "Qwen3.8-Flash-Next-IQ4_XS/Qwen3.8-Flash-Next-IQ4_XS-00003-of-00003.gguf",
+            "bytes": 18419167360,
+            "sha256": "a806a0382ea6f043b9180baa12956ee8aa2121fdd385dee0d613727e1ddd08b5"
+          }
+        ],
+        "revision": "db3a185731e162be9ffa4d52d20d7509939e60e8",
+        "base_model": "Qwen/Qwen3.8-Flash-Next"
+      },
+      "runtime": {
+        "name": "WiCi InferSSD",
+        "release": "261203.454",
+        "commit": "9920c37749a793a56d826ca51c0f982f0aa4600e",
+        "archive": "inferssd-261203.454-macos-arm64.tar.gz",
+        "archive_sha256": "c3d2109ff4f74c8912d2e610b965eeb4f1ea743916178c9f28e76d3b71cfb53c",
+        "settings": {
+          "memory budget": "22 GiB",
+          "context": "4,096 tokens",
+          "thinking": "disabled through the chat-template parameter"
+        },
+        "witness": "These settings are recorded for the same-day pilot on this route; the held-out run record does not restate them."
+      },
+      "requested_model": "Qwen3.8-Flash-Next-IQ4_XS-00001-of-00003.gguf",
+      "returned_model": "Qwen3.8-Flash-Next-IQ4_XS-00001-of-00003.gguf",
+      "result": {
+        "passed": 2,
+        "total": 2,
+        "finish": [
+          "stop",
+          "stop"
+        ]
+      },
+      "seconds_per_case": {
+        "HF-207": 20.819,
+        "HF-208": 16.914
+      }
+    }
+  ],
+  "grades": {
+    "infrastructure": "Both routes answered with the requested model and a normal finish on every case.",
+    "correctness": "2 of 2 per setup.",
+    "efficiency": "Not graded. Four single requests, no warm-up control."
+  },
+  "independent_check": "Independent re-score: tools/verify_decision_record.py re-checked RESULTS.json against CASES.json and this record: 4 of 4 pass, matching the recorded pass flags. This re-checks the returned outputs; it does not re-run the models.",
+  "failures": [],
+  "related": [
+    {
+      "run_id": "2026-12-04-held-out-handoff-clients",
+      "status": "observed",
+      "public": false,
+      "relation": "The same two cases through Pi (an open-source agent harness) and a supervised T3 Code project (a coding-agent app): 8 of 8 answers with the requested model and a normal finish, and 4 of 4 wrong-model requests refused without an answer. Both setups used a stricter record-only system prompt, settled after failures on these same cases, so this client pass is not a held-out result."
+    },
+    {
+      "run_id": "2026-12-04-single-case-clients",
+      "status": "observed",
+      "public": false,
+      "relation": "Earlier single typed case on the 177B only, passing over the direct API, Pi and supervised T3 Code."
+    },
+    {
+      "run_id": "2026-12-04-free-form-recovery",
+      "status": "observed",
+      "public": false,
+      "relation": "The 177B failed a free-form recovery write-up: one attempt hit its token cap; a retry exceeded the word limit, inferred recovery from a restart and omitted the explicit closure."
+    },
+    {
+      "run_id": "2026-12-04-free-form-unseen",
+      "status": "observed",
+      "public": false,
+      "relation": "The same day, the 177B passed a separate unseen free-form case: a 120-word answer that kept the chronology, request IDs and statuses and avoided an invented diagnosis."
+    }
+  ],
+  "hardware": {
+    "machine": "Apple M1 Max, 64 GiB, macOS arm64",
+    "hosts": 1
+  },
+  "limitations": [
+    "two invented cases",
+    "one run per case",
+    "one host",
+    "direct API only, no tools",
+    "no warm-up control",
+    "the two models ran on different runtimes, so this compares setups",
+    "the original pass check was written by the run owner; the outputs were independently re-scored, but the models were not re-run"
+  ],
+  "reproducibility": {
+    "status": "partial",
+    "available": [
+      "frozen cases with SHA-256",
+      "raw answers with requested and returned model and finish reason",
+      "pinned weights and runtimes with digests",
+      "neutral verifier",
+      "exact prompt wrapper and request settings used on 2026-12-04"
+    ],
+    "missing": [
+      "a server-version capture inside the run record"
+    ],
+    "note": "A replay with the 2026-12-04 wrapper sends the same requests; it is still a new observation, since the server version was not captured in the record."
+  },
+  "rights": {
+    "cases_and_results": "invented content; ships under the repository license",
+    "weights": {
+      "Inkling 2 Mini GGUF": "As listed at the pinned revision: the GGUF repository lists no license; its base model card (thinkingmachines/Inkling-2-Mini, revision fcd43a4241eb71e9f56f5f4d4bb125438cc613d9) lists Apache-2.0.",
+      "Qwen3.8 Flash Next GGUF": "qwen-community-1.0, as listed at revision db3a185731e162be9ffa4d52d20d7509939e60e8"
+    },
+    "runtimes": {
+      "llama.cpp": "MIT",
+      "WiCi InferSSD": "Apache-2.0"
+    },
+    "redistribution": "No weights or runtime binaries are redistributed; the record links and pins them.",
+    "note": "Licenses are as each publisher lists them. Read the terms at the source before using any of these artifacts."
+  },
+  "evidence": {
+    "cases": {
+      "path": "CASES.json",
+      "sha256": "b989a740c72bf04fa8de1117da9d192de0bb25c9c71ec0ac2265bde9e0ca60f3"
+    },
+    "raw": {
+      "path": "RESULTS.json",
+      "sha256": "826d7822e06a02a438f232754fc371a8544efcf63e260a4ef4d005de47f7a16a"
+    },
+    "summary": "SUMMARY.md"
+  },
+  "corrections": []
+}
