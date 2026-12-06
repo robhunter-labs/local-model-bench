@@ -1,6 +1,10 @@
 # Local Model Bench
 
-Small studies of running open models locally for security work, and the bench I built from what they taught me. Each study records observations on one setup.
+What can a local model actually carry into security work? I built this bench to look past a fluent answer and check the handoff: how long a response takes, whether a decision survives intact, what happens when a tool call goes wrong, and which controls the host still needs. The studies are small, dated observations on specific setups, with the run records and limits beside the results.
+
+**Start with the result that matters to you:** [time on a local model](results/2026-10-21-timing/SUMMARY.md) · [decision handoff](results/2026-12-04-held-out-handoff/SUMMARY.md) · [model behavior under security tasks](results/pilot-transcribed/SUMMARY.md). To try the method yourself, [run the synthetic bench](#run-it) or [replay the handoff cases](results/2026-12-04-held-out-handoff/REPLAY.md). [Current state and limits](STATE.md) are kept separately.
+
+## The studies
 
 | Study | Start here | What the evidence is |
 | --- | --- | --- |

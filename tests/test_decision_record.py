@@ -11,6 +11,7 @@ import sys
 import tempfile
 import threading
 import unittest
+import urllib.error
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -211,6 +212,37 @@ class ReplayTests(unittest.TestCase):
             "next_action. Use the exact supplied values.\nRecord: r1\nr2")}])
         self.assertEqual((body["temperature"], body["max_tokens"], body["stream"]), (0, 220, False))
         self.assertEqual(body["chat_template_kwargs"], {"enable_thinking": False})
+
+    def test_replay_requires_loopback_root(self):
+        self.assertEqual(replay_decision_record.local_endpoint("http://127.0.0.1:8080/v1"),
+                         "http://127.0.0.1:8080/v1/chat/completions")
+        for address in ("https://example.com", "http://127.0.0.1:8080/other",
+                        "http://user:pass@127.0.0.1:8080"):
+            with self.subTest(address=address), self.assertRaises(ValueError):
+                replay_decision_record.local_endpoint(address)
+
+    def test_replay_refuses_http_redirect(self):
+        class Redirect(http.server.BaseHTTPRequestHandler):
+            def do_POST(self):
+                self.send_response(302)
+                self.send_header("Location", "http://127.0.0.1:9/leak")
+                self.end_headers()
+
+            def log_message(self, *args):
+                pass
+
+        server = http.server.HTTPServer(("127.0.0.1", 0), Redirect)
+        thread = threading.Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        try:
+            with self.assertRaises(urllib.error.HTTPError) as caught:
+                replay_decision_record.ask(
+                    "http://127.0.0.1:{}".format(server.server_port),
+                    {"model": "m", "messages": []}, None, 2)
+            self.assertEqual(caught.exception.code, 302)
+        finally:
+            server.shutdown()
+            server.server_close()
 
     def test_reference_wrapper_still_available(self):
         body = replay_decision_record.build_body("reference-v1", "m", {"id": "C9", "record": "r"}, 220)

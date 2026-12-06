@@ -15,8 +15,8 @@ for the Qwen3.8 setup. --wrapper reference-v1 is the earlier documented
 reference prompt with a system message. Either way a replay is a new
 observation of your setup; the output names the wrapper used.
 
-The server must speak the OpenAI-compatible /v1/chat/completions API; --base-url
-may be given with or without a trailing /v1. Set an
+The server must speak the OpenAI-compatible /v1/chat/completions API at a
+loopback address; use your own tunnel for a remote host. Set an
 API key, if your server needs one, in the environment variable named by
 --api-key-env. Nothing is sent anywhere except --base-url.
 Standard library only; Python 3.9 and later.
@@ -29,6 +29,7 @@ import os
 import sys
 import time
 import urllib.request
+from urllib.parse import urlsplit, urlunsplit
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -68,17 +69,31 @@ def build_body(wrapper, model, case, max_tokens, no_thinking=False):
     return body
 
 
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
+def local_endpoint(base_url):
+    parsed = urlsplit(base_url)
+    if (parsed.scheme not in ("http", "https")
+            or parsed.hostname not in ("localhost", "127.0.0.1", "::1")
+            or parsed.username is not None or parsed.password is not None
+            or parsed.path not in ("", "/", "/v1", "/v1/")
+            or parsed.query or parsed.fragment):
+        raise ValueError("--base-url must be a loopback server root, optionally ending in /v1")
+    return urlunsplit((parsed.scheme, parsed.netloc, "/v1/chat/completions", "", ""))
+
+
 def ask(base_url, payload, api_key, timeout):
     body = json.dumps(payload).encode("utf-8")
-    root = base_url.rstrip("/")
-    if root.endswith("/v1"):
-        root = root[:-3]
-    req = urllib.request.Request(root + "/v1/chat/completions", data=body,
+    req = urllib.request.Request(local_endpoint(base_url), data=body,
                                  headers={"Content-Type": "application/json"})
     if api_key:
         req.add_header("Authorization", "Bearer " + api_key)
     start = time.monotonic()
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
+    opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), NoRedirect())
+    with opener.open(req, timeout=timeout) as resp:
         data = json.loads(resp.read().decode("utf-8"))
     elapsed = round(time.monotonic() - start, 3)
     choice = data["choices"][0]

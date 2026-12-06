@@ -34,5 +34,7 @@ replay is still a new observation of your setup. If you report a replay, include
 server settings (context size, reasoning or thinking setting), as SUMMARY.md
 does for the original run. A failure is as useful to report as a pass.
 
-Keep the server on loopback. The cases are invented and contain no personal
-or customer data.
+The replay command accepts a loopback server root only, ignores ambient HTTP
+proxy settings, and does not follow redirects. Use your own tunnel if the model
+runs on another machine. The cases are invented and contain no personal or
+customer data.
