@@ -7,11 +7,13 @@
   <img src="figures/BENCH_ENTRY_20261207.svg" alt="Three separate Local Model Bench studies: 12.79 second first call and 4.42 second overall median in one timing run; two local setups passed two invented handoff cases each; one continuity task passed seven steps and 20 fixed checks in three routes. These are separate observations, not a comparative score.">
 </picture>
 
-| If you want to know… | Start here | What we observed |
-| --- | --- | --- |
-| **Where the time goes** | [Timing run](results/2026-10-21-timing/SUMMARY.md) · [run your own timing check](bench/timing/) | One model and host, 32 calls. The first took 12.79 s; the overall median was 4.42 s. Answer quality was not scored. |
-| **Whether a decision keeps its evidence** | [Held-out handoff](results/2026-12-04-held-out-handoff/SUMMARY.md) · [replay it](results/2026-12-04-held-out-handoff/REPLAY.md) | Two setups each passed two fictional records frozen for this direct run. A separate free-form write-up failed. Too few cases to rank models. |
-| **Whether work survives interruption** | [E13 record](research-map/E13.md) · [research map](https://robhunterworks.com/research/local-model-bench/) | One supervised maintenance task passed seven steps and 20 fixed checks through direct, Pi and T3 routes. A second task and independent adjudication remain open. |
+## Choose a study
+
+**01 · Time.** One model and host; 32 calls. Answer quality was unscored. [Read the run](results/2026-10-21-timing/SUMMARY.md) or [try the timing check](bench/timing/).
+
+**02 · Evidence.** Two fictional cases, frozen for the direct run on two setups. A separate free-form write-up failed. [Read the run](results/2026-12-04-held-out-handoff/SUMMARY.md) or [replay it](results/2026-12-04-held-out-handoff/REPLAY.md).
+
+**03 · Continuity.** One supervised task across direct, Pi and T3 routes. The second task and independent review remain open. [Read the E13 record](research-map/E13.md) or [open the research map](https://robhunterworks.com/research/local-model-bench/).
 
 The [research map](https://robhunterworks.com/research/local-model-bench/) connects recorded questions, studies and decisions. Its [source crosswalk and static data](research-map/README.md) are here. The website gives you an interactive view; GitHub gives you the record.
 
