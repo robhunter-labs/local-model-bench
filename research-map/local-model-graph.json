@@ -1,0 +1,575 @@
+{
+  "schema": "rhl.local-model-research-graph.v1",
+  "status": "public projection of reviewed private research",
+  "sourceGraphSha256": "22a11b2d8192327fc00bca6f86bac33393c70e381c386704e743b31e05dd9f52",
+  "registerSha256": "4a6836c24f1cb070d4b4e58f3560f937c5e0061a795fa9eab8590f5835deda10",
+  "frontier": "n04",
+  "evidenceLimit": "Assignment edges show register relationships, not causality. Four decision edges are source-pinned, including two planned successors. Unlisted links are unknown. This graph does not rank models.",
+  "nodes": [
+    {
+      "id": "n01",
+      "kind": "branch",
+      "title": "What can operators reliably recover with local inference today?",
+      "status": "baseline"
+    },
+    {
+      "id": "n02",
+      "kind": "branch",
+      "title": "Does the same local Pi/T3 worker save operator time on a second real maintenance change while preserving review, stale refusal and recovery?",
+      "status": "queued"
+    },
+    {
+      "id": "n03",
+      "kind": "branch",
+      "title": "Did the output budget cause the two paired runbook failures?",
+      "status": "queued"
+    },
+    {
+      "id": "n04",
+      "kind": "branch",
+      "title": "Which installed model delivers the best useful work on authorized defensive review and bounded engineering?",
+      "status": "next"
+    },
+    {
+      "id": "n05",
+      "kind": "branch",
+      "title": "When does one extra reviewer improve an offline evidence decision?",
+      "status": "queued"
+    },
+    {
+      "id": "n06",
+      "kind": "branch",
+      "title": "Can a local, typed rules-first gate recommend when a second reviewer will help?",
+      "status": "parked"
+    },
+    {
+      "id": "n07",
+      "kind": "branch",
+      "title": "When does the SSD-backed 177B serve as a useful second reader on this host?",
+      "status": "queued"
+    },
+    {
+      "id": "n08",
+      "kind": "branch",
+      "title": "Can storage-backed or larger resident models complete an evidence handoff here?",
+      "status": "measured"
+    },
+    {
+      "id": "n09",
+      "kind": "branch",
+      "title": "Can local runtime or cache improvements lower accepted-work latency on an otherwise fixed setup?",
+      "status": "queued"
+    },
+    {
+      "id": "n10",
+      "kind": "branch",
+      "title": "Can the Qwen4 challenger improve useful work, and what does Engram placement change?",
+      "status": "queued"
+    },
+    {
+      "id": "n11",
+      "kind": "branch",
+      "title": "Does the harness-specific adapter reduce effort on conflict recovery without reducing acceptance?",
+      "status": "queued"
+    },
+    {
+      "id": "n12",
+      "kind": "branch",
+      "title": "Does another internal model pass improve Apple-local evidence work?",
+      "status": "measured"
+    },
+    {
+      "id": "n13",
+      "kind": "branch",
+      "title": "Which storage or host change improves a qualified workload or protects continuity?",
+      "status": "parked"
+    },
+    {
+      "id": "n14",
+      "kind": "branch",
+      "title": "Do FreeToken, TensorFlow or cluster tooling solve an observed stack bottleneck?",
+      "status": "parked"
+    },
+    {
+      "id": "n15",
+      "kind": "branch",
+      "title": "Can another operator at a fresh site or on a phone recover a case without prior chat?",
+      "status": "queued"
+    },
+    {
+      "id": "n16",
+      "kind": "branch",
+      "title": "Can current results be read from one reproducible research index?",
+      "status": "queued"
+    },
+    {
+      "id": "n17",
+      "kind": "branch",
+      "title": "Does another hosted route solve a repeatable quality or throughput gap on an admitted workload?",
+      "status": "parked"
+    },
+    {
+      "id": "n18",
+      "kind": "branch",
+      "title": "Can one pinned, benign maintenance task continue locally after a hosted interruption without losing source identity, stale-write protection or cold handoff?",
+      "status": "running"
+    },
+    {
+      "id": "n19",
+      "kind": "event",
+      "title": "Retained local baseline",
+      "status": "recorded"
+    },
+    {
+      "id": "n20",
+      "kind": "event",
+      "title": "Earlier worker result",
+      "status": "recorded"
+    },
+    {
+      "id": "n21",
+      "kind": "event",
+      "title": "Defensive review input",
+      "status": "recorded"
+    },
+    {
+      "id": "n22",
+      "kind": "event",
+      "title": "Verifier and harness review",
+      "status": "recorded"
+    },
+    {
+      "id": "n23",
+      "kind": "event",
+      "title": "Typed rebase retest",
+      "status": "recorded"
+    },
+    {
+      "id": "n24",
+      "kind": "event",
+      "title": "Cold restore result",
+      "status": "recorded"
+    },
+    {
+      "id": "n25",
+      "kind": "event",
+      "title": "Paired model comparison",
+      "status": "recorded"
+    },
+    {
+      "id": "n26",
+      "kind": "event",
+      "title": "First evidence panel",
+      "status": "recorded"
+    },
+    {
+      "id": "n27",
+      "kind": "event",
+      "title": "Blinded evidence panel",
+      "status": "recorded"
+    },
+    {
+      "id": "n28",
+      "kind": "event",
+      "title": "Continuity requirement",
+      "status": "recorded"
+    },
+    {
+      "id": "n29",
+      "kind": "event",
+      "title": "Supervised continuity result",
+      "status": "recorded"
+    },
+    {
+      "id": "n30",
+      "kind": "study",
+      "title": "Worker maintenance · earlier task",
+      "status": "observed"
+    },
+    {
+      "id": "n31",
+      "kind": "study",
+      "title": "E10 · first panel",
+      "status": "observed"
+    },
+    {
+      "id": "n32",
+      "kind": "study",
+      "title": "E10 · blinded panel",
+      "status": "observed"
+    },
+    {
+      "id": "n33",
+      "kind": "plan",
+      "title": "Decision-changing evidence study",
+      "status": "planned"
+    },
+    {
+      "id": "n34",
+      "kind": "study",
+      "title": "E13 · supervised task one",
+      "status": "observed"
+    },
+    {
+      "id": "n35",
+      "kind": "plan",
+      "title": "E13 · second task planned",
+      "status": "planned"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e01",
+      "from": "n30",
+      "to": "n20",
+      "relation": "registered_as",
+      "plane": "observation"
+    },
+    {
+      "id": "e02",
+      "from": "n31",
+      "to": "n26",
+      "relation": "registered_as",
+      "plane": "observation"
+    },
+    {
+      "id": "e03",
+      "from": "n32",
+      "to": "n27",
+      "relation": "registered_as",
+      "plane": "observation"
+    },
+    {
+      "id": "e04",
+      "from": "n34",
+      "to": "n29",
+      "relation": "registered_as",
+      "plane": "observation"
+    },
+    {
+      "id": "e05",
+      "from": "n20",
+      "to": "n02",
+      "relation": "records",
+      "plane": "observation"
+    },
+    {
+      "id": "e06",
+      "from": "n21",
+      "to": "n04",
+      "relation": "records",
+      "plane": "observation"
+    },
+    {
+      "id": "e07",
+      "from": "n23",
+      "to": "n02",
+      "relation": "records",
+      "plane": "observation"
+    },
+    {
+      "id": "e08",
+      "from": "n24",
+      "to": "n13",
+      "relation": "records",
+      "plane": "observation"
+    },
+    {
+      "id": "e09",
+      "from": "n25",
+      "to": "n04",
+      "relation": "records",
+      "plane": "observation"
+    },
+    {
+      "id": "e10",
+      "from": "n26",
+      "to": "n04",
+      "relation": "records",
+      "plane": "observation"
+    },
+    {
+      "id": "e11",
+      "from": "n27",
+      "to": "n04",
+      "relation": "records",
+      "plane": "observation"
+    },
+    {
+      "id": "e12",
+      "from": "n27",
+      "to": "n11",
+      "relation": "informs",
+      "plane": "observation"
+    },
+    {
+      "id": "e13",
+      "from": "n27",
+      "to": "n10",
+      "relation": "informs",
+      "plane": "observation"
+    },
+    {
+      "id": "e14",
+      "from": "n28",
+      "to": "n18",
+      "relation": "records",
+      "plane": "observation"
+    },
+    {
+      "id": "e15",
+      "from": "n29",
+      "to": "n18",
+      "relation": "records",
+      "plane": "observation"
+    },
+    {
+      "id": "e16",
+      "from": "n30",
+      "to": "n34",
+      "relation": "informs",
+      "plane": "decision",
+      "sourceSha256": "fe1ed0d2582ba08f829a8a993d2266c48caa467b61cf85ee98916b0755b7156c"
+    },
+    {
+      "id": "e17",
+      "from": "n31",
+      "to": "n32",
+      "relation": "follows",
+      "plane": "decision",
+      "sourceSha256": "eb1270f1d660dcece9393484bbf11f06a3b50e88b1e04ebd35f115de951b3cb7"
+    },
+    {
+      "id": "e18",
+      "from": "n32",
+      "to": "n33",
+      "relation": "planned_next",
+      "plane": "decision",
+      "sourceSha256": "11553ef5d84fec0f97e54570ccefebaa1039e0745450c60a502926b9eb28aeb7"
+    },
+    {
+      "id": "e19",
+      "from": "n34",
+      "to": "n35",
+      "relation": "planned_next",
+      "plane": "decision",
+      "sourceSha256": "fe1ed0d2582ba08f829a8a993d2266c48caa467b61cf85ee98916b0755b7156c"
+    }
+  ],
+  "layout": {
+    "width": 1400,
+    "height": 3329,
+    "positions": {
+      "n01": {
+        "x": 46,
+        "y": 187,
+        "w": 240,
+        "h": 68
+      },
+      "n02": {
+        "x": 46,
+        "y": 358,
+        "w": 240,
+        "h": 68
+      },
+      "n23": {
+        "x": 365,
+        "y": 300,
+        "w": 275,
+        "h": 68
+      },
+      "n20": {
+        "x": 365,
+        "y": 392,
+        "w": 275,
+        "h": 68
+      },
+      "n03": {
+        "x": 46,
+        "y": 529,
+        "w": 240,
+        "h": 68
+      },
+      "n04": {
+        "x": 46,
+        "y": 792,
+        "w": 240,
+        "h": 68
+      },
+      "n25": {
+        "x": 365,
+        "y": 642,
+        "w": 275,
+        "h": 68
+      },
+      "n27": {
+        "x": 365,
+        "y": 734,
+        "w": 275,
+        "h": 68
+      },
+      "n26": {
+        "x": 365,
+        "y": 826,
+        "w": 275,
+        "h": 68
+      },
+      "n21": {
+        "x": 365,
+        "y": 918,
+        "w": 275,
+        "h": 68
+      },
+      "n05": {
+        "x": 46,
+        "y": 1055,
+        "w": 240,
+        "h": 68
+      },
+      "n06": {
+        "x": 46,
+        "y": 1195,
+        "w": 240,
+        "h": 68
+      },
+      "n07": {
+        "x": 46,
+        "y": 1335,
+        "w": 240,
+        "h": 68
+      },
+      "n08": {
+        "x": 46,
+        "y": 1475,
+        "w": 240,
+        "h": 68
+      },
+      "n09": {
+        "x": 46,
+        "y": 1615,
+        "w": 240,
+        "h": 68
+      },
+      "n10": {
+        "x": 46,
+        "y": 1755,
+        "w": 240,
+        "h": 68
+      },
+      "n11": {
+        "x": 46,
+        "y": 1895,
+        "w": 240,
+        "h": 68
+      },
+      "n12": {
+        "x": 46,
+        "y": 2035,
+        "w": 240,
+        "h": 68
+      },
+      "n13": {
+        "x": 46,
+        "y": 2175,
+        "w": 240,
+        "h": 68
+      },
+      "n24": {
+        "x": 365,
+        "y": 2163,
+        "w": 275,
+        "h": 68
+      },
+      "n14": {
+        "x": 46,
+        "y": 2315,
+        "w": 240,
+        "h": 68
+      },
+      "n15": {
+        "x": 46,
+        "y": 2455,
+        "w": 240,
+        "h": 68
+      },
+      "n16": {
+        "x": 46,
+        "y": 2595,
+        "w": 240,
+        "h": 68
+      },
+      "n17": {
+        "x": 46,
+        "y": 2735,
+        "w": 240,
+        "h": 68
+      },
+      "n18": {
+        "x": 46,
+        "y": 2906,
+        "w": 240,
+        "h": 68
+      },
+      "n28": {
+        "x": 365,
+        "y": 2848,
+        "w": 275,
+        "h": 68
+      },
+      "n29": {
+        "x": 365,
+        "y": 2940,
+        "w": 275,
+        "h": 68
+      },
+      "n22": {
+        "x": 365,
+        "y": 3050,
+        "w": 275,
+        "h": 68
+      },
+      "n19": {
+        "x": 365,
+        "y": 3142,
+        "w": 275,
+        "h": 68
+      },
+      "n30": {
+        "x": 720,
+        "y": 388,
+        "w": 280,
+        "h": 76
+      },
+      "n31": {
+        "x": 720,
+        "y": 822,
+        "w": 280,
+        "h": 76
+      },
+      "n32": {
+        "x": 720,
+        "y": 730,
+        "w": 280,
+        "h": 76
+      },
+      "n34": {
+        "x": 720,
+        "y": 2936,
+        "w": 280,
+        "h": 76
+      },
+      "n33": {
+        "x": 1080,
+        "y": 730,
+        "w": 260,
+        "h": 76
+      },
+      "n35": {
+        "x": 1080,
+        "y": 2936,
+        "w": 260,
+        "h": 76
+      }
+    }
+  }
+}

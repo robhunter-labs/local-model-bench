@@ -4,6 +4,10 @@ What can a local model actually carry into security work? I built this bench to 
 
 **Start with the result that matters to you:** [time on a local model](results/2026-10-21-timing/SUMMARY.md) · [decision handoff](results/2026-12-04-held-out-handoff/SUMMARY.md) · [model behavior under security tasks](results/pilot-transcribed/SUMMARY.md). To try the method yourself, [run the synthetic bench](#run-it) or [replay the handoff cases](results/2026-12-04-held-out-handoff/REPLAY.md). [Current state and limits](STATE.md) are kept separately.
 
+## Research map
+
+[Explore the question-led research map](https://robhunterworks.com/research/local-model-bench/) or [inspect its public graph and source boundary](research-map/README.md). The map links small observed studies to open questions without treating planned work as a result. Start with [E10, the decision and its evidence](research-map/E10.md), or [E13, one supervised local continuity task](research-map/E13.md).
+
 ## The studies
 
 | Study | Start here | What the evidence is |
