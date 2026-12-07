@@ -10,8 +10,8 @@
 | If you want to know… | Start here | What we observed |
 | --- | --- | --- |
 | **Where the time goes** | [Timing run](results/2026-10-21-timing/SUMMARY.md) · [run your own timing check](bench/timing/) | One model and host, 32 calls. The first took 12.79 s; the overall median was 4.42 s. Answer quality was not scored. |
-| **Whether a decision keeps its evidence** | [Held-out handoff](results/2026-12-04-held-out-handoff/SUMMARY.md) · [replay it](results/2026-12-04-held-out-handoff/REPLAY.md) | Two local setups each passed two invented cases. A neighboring free-form write-up failed. Too few cases to rank models. |
-| **Whether work survives interruption** | [E13 record](research-map/E13.md) · [research map](https://robhunterworks.com/research/local-model-bench/) | One supervised maintenance task passed seven steps and 20 fixed checks in each of three routes. A second task and independent adjudication remain open. |
+| **Whether a decision keeps its evidence** | [Held-out handoff](results/2026-12-04-held-out-handoff/SUMMARY.md) · [replay it](results/2026-12-04-held-out-handoff/REPLAY.md) | Two setups each passed two fictional records frozen for this direct run. A separate free-form write-up failed. Too few cases to rank models. |
+| **Whether work survives interruption** | [E13 record](research-map/E13.md) · [research map](https://robhunterworks.com/research/local-model-bench/) | One supervised maintenance task passed seven steps and 20 fixed checks through direct, Pi and T3 routes. A second task and independent adjudication remain open. |
 
 The [research map](https://robhunterworks.com/research/local-model-bench/) connects recorded questions, studies and decisions. Its [source crosswalk and static data](research-map/README.md) are here. The website gives you an interactive view; GitHub gives you the record.
 
@@ -35,7 +35,7 @@ python3 bench/run_bench.py --i-own-this-host \
 ## More to inspect
 
 - [The Model That Says Yes](results/pilot-transcribed/SUMMARY.md) records a separate open-model security-task pilot. It found a latency ceiling and tool-sequencing failure, not a general model ranking.
-- [Pi and T3 supplemental build](results/2026-12-05-pi-t3/SUMMARY.md) compares two clients on one local model, a validator task and four fictional handoffs. The same records were reused during tuning.
+- [Pi and T3 supplemental build](results/2026-12-05-pi-t3/SUMMARY.md) is a later client trial on one local model, a validator task and four fictional records. Prompts were tuned on those same records; this was separate from the frozen direct run above.
 - [Bench specification](SPEC.md), [current state](STATE.md), [threat model](threat-model/) and [controls](controls/) describe the method and the host boundary.
 
 The Python suite is a clean-room rebuild of the method; it does not replay the earlier private Ruby-harness runs. Synthetic fixture checks are not live-model results. No model weights are included, and this repository does not change a model’s safety behavior. See [STATE.md](STATE.md) for the exact status of each part.
