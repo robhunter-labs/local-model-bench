@@ -1,6 +1,6 @@
 # Local Model Bench
 
-**Can a local AI model carry useful work through a security workflow?** This bench measures more than whether it produces a plausible answer. It checks time, evidence fidelity, tool behavior, and what survives a handoff. The studies use bounded synthetic tasks on specific machines; each result links to its run record and limits.
+**What happens after a local model answers?** This bench checks how long a call takes, whether a decision keeps its source evidence, and whether a supervised task survives interruption. These are separate, bounded studies on specific setups. Open the run record for each result and its limits.
 
 <picture>
   <source media="(max-width: 600px)" srcset="figures/BENCH_ENTRY_MOBILE_20261207.svg">
