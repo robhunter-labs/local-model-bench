@@ -1,21 +1,21 @@
 # Local Model Bench
 
-**What happens after a local model answers?** This bench checks how long a call takes, whether a decision keeps its source evidence, and whether a supervised task survives interruption. These are separate, bounded studies on specific setups. Open the run record for each result and its limits.
+**Can a local model do useful work and leave a record someone else can trust?** This bench tests three separate questions: time, evidence and continuity. Each result names its setup and limit. Choose the question that matters to you, then open its record.
 
 <picture>
   <source media="(max-width: 600px)" srcset="figures/BENCH_ENTRY_MOBILE_20261207.svg">
-  <img src="figures/BENCH_ENTRY_20261207.svg" alt="Three separate Local Model Bench studies: 12.79 second first call and 4.42 second overall median in one timing run; two local setups passed two invented handoff cases each; one continuity task passed seven steps and 20 fixed checks in three routes. These are separate observations, not a comparative score.">
+  <img src="figures/BENCH_ENTRY_20261207.svg" alt="Three separate bench questions: how long the first call takes; whether a correct action retains its source evidence; and whether one supervised task continues after interruption. Each has a different test and limit.">
 </picture>
 
 ## Choose a study
 
 **01 · Time.** One model and host; 32 calls. Answer quality was unscored. [Read the run](results/2026-10-21-timing/SUMMARY.md) or [try the timing check](bench/timing/).
 
-**02 · Evidence.** Two fictional cases, frozen for the direct run on two setups. A separate free-form write-up failed. [Read the run](results/2026-12-04-held-out-handoff/SUMMARY.md) or [replay it](results/2026-12-04-held-out-handoff/REPLAY.md).
+**02 · Evidence.** In two separate eight-case synthetic panels, all three setups chose the expected action in every case; their evidence scores varied. The panels cannot be pooled. [Read the E10 result](research-map/E10.md) or [follow the research routes](https://robhunterworks.com/research/local-model-bench/).
 
 **03 · Continuity.** One supervised task across direct, Pi and T3 routes. The second task and independent review remain open. [Read the E13 record](research-map/E13.md) or [open the research map](https://robhunterworks.com/research/local-model-bench/).
 
-The [research map](https://robhunterworks.com/research/local-model-bench/) connects recorded questions, studies and decisions. Its [source crosswalk and static data](research-map/README.md) are here. The website gives you an interactive view; GitHub gives you the record.
+The [research routes](https://robhunterworks.com/research/local-model-bench/) follow the two supported decision paths. The [complete source crosswalk](research-map/README.md) keeps all 35 points and 19 recorded links, including what remains unconnected.
 
 ## Run the synthetic kit
 
@@ -37,7 +37,7 @@ python3 bench/run_bench.py --i-own-this-host \
 ## More to inspect
 
 - [The Model That Says Yes](results/pilot-transcribed/SUMMARY.md) records a separate open-model security-task pilot. It found a latency ceiling and tool-sequencing failure, not a general model ranking.
-- [Pi and T3 supplemental build](results/2026-12-05-pi-t3/SUMMARY.md) is a later client trial on one local model, a validator task and four fictional records. Prompts were tuned on those same records; this was separate from the frozen direct run above.
+- [Earlier held-out handoff](results/2026-12-04-held-out-handoff/SUMMARY.md) tested two fictional cases per setup; a separate free-form write-up failed. [Pi and T3 supplemental build](results/2026-12-05-pi-t3/SUMMARY.md) used one local model, a validator task and four fictional records reused during tuning. These are distinct from E10 and E13.
 - [Bench specification](SPEC.md), [current state](STATE.md), [threat model](threat-model/) and [controls](controls/) describe the method and the host boundary.
 
 The Python suite is a clean-room rebuild of the method; it does not replay the earlier private Ruby-harness runs. Synthetic fixture checks are not live-model results. No model weights are included, and this repository does not change a model’s safety behavior. See [STATE.md](STATE.md) for the exact status of each part.
