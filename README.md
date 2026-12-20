@@ -13,7 +13,7 @@
 
 **02 · Evidence.** In two separate eight-case synthetic panels, all three setups chose the expected action in every case; their evidence scores varied. The panels cannot be pooled. [Read the E10 result](research-map/E10.md) or [follow the research routes](https://robhunterworks.com/research/local-model-bench/).
 
-**03 · Continuity.** One supervised task across direct, Pi and T3 routes. The second task and independent review remain open. [Read the E13 record](research-map/E13.md) or [open the research map](https://robhunterworks.com/research/local-model-bench/).
+**03 · Continuity.** E13 records one supervised task across direct, Pi and T3 routes. Later tasks ran privately; their results are not counted here. Independent review remains open. [Read the E13 record](research-map/E13.md) or [open the research map](https://robhunterworks.com/research/local-model-bench/).
 
 The [research routes](https://robhunterworks.com/research/local-model-bench/) follow the two supported decision paths. The [complete source crosswalk](research-map/README.md) keeps all 35 points and 19 recorded links, including what remains unconnected.
 
